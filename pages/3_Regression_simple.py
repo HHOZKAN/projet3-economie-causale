@@ -6,7 +6,7 @@ from analysis import part_c, charts
 from compute import get_data
 from ui import reading_note, result_block, section_header
 
-st.set_page_config(page_title="C · Régression simple", page_icon="📈", layout="wide")
+st.set_page_config(page_title="C · Régression simple", layout="wide")
 df = get_data()
 
 st.title("Partie C · Régression simple")
@@ -47,9 +47,9 @@ st.markdown(
 result_block(
     resultat=f"OR(+6 mois de chômage) = {logit['or_6mois']:.2f}.",
     en_clair=(
-        f"Six mois de chômage supplémentaires multiplient par environ {logit['or_6mois']:.2f} la cote (odds) d'être en emploi en 2025 "
-        f"— ici {'une baisse' if logit['or_6mois']<1 else 'une hausse'} de la probabilité d'emploi avec une durée de chômage plus longue."
+        f"Six mois de chômage supplémentaires multiplient par environ {logit['or_6mois']:.2f} la cote (odds) d'être en emploi en 2025, "
+        f"donc {'une baisse' if logit['or_6mois']<1 else 'une hausse'} de la probabilité d'emploi avec une durée de chômage plus longue."
     ),
     population="Tous les demandeurs d'emploi inscrits fin 2023.",
-    limite="Régression univariée : elle ne contrôle ni le diplôme, ni l'âge, ni la formation — un biais de confusion est probable (cf. D4b pour la version ajustée).",
+    limite="Régression univariée : elle ne contrôle ni le diplôme, ni l'âge, ni la formation, donc un biais de confusion est probable (cf. D4b pour la version ajustée).",
 )

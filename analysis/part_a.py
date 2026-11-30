@@ -1,4 +1,4 @@
-"""Partie A — Analyse descriptive."""
+"""Partie A : analyse descriptive."""
 from __future__ import annotations
 
 import pandas as pd

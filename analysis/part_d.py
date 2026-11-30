@@ -1,4 +1,4 @@
-"""Partie D — Inférence causale (D1 à D9).
+"""Partie D : inférence causale (D1 à D9).
 
 Convention : le traitement est `formation` (0/1), le résultat principal `revenu_2025`,
 le résultat secondaire `emploi_2025`. Les "facteurs de confusion observés" sont

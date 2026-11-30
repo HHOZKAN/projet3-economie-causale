@@ -4,7 +4,7 @@ from analysis import part_d, charts
 from compute import get_data, get_did_regression
 from ui import reading_note, result_block, section_header
 
-st.set_page_config(page_title="D7 · Double différence", page_icon="⏱️", layout="wide")
+st.set_page_config(page_title="D7 · Double différence", layout="wide")
 df = get_data()
 
 st.title("Partie D · Inférence causale")
@@ -31,11 +31,11 @@ st.markdown(
 
 result_block(
     resultat=f"DiD = {res['did']:.0f} €/mois.",
-    en_clair="Le revenu des formés a augmenté d'environ {0:.0f} € de plus que celui des non-formés entre 2023 et 2025 — c'est l'effet attribué à la formation sous l'hypothèse de tendances parallèles.".format(res["did"]),
+    en_clair="Le revenu des formés a augmenté d'environ {0:.0f} € de plus que celui des non-formés entre 2023 et 2025. C'est l'effet attribué à la formation sous l'hypothèse de tendances parallèles.".format(res["did"]),
     population="Les formés (l'estimateur de double différence standard identifie l'ATT).",
-    limite="Valide seulement si, en l'absence de formation, les deux groupes auraient évolué au même rythme (tendances parallèles) — testé au (c).",
+    limite="Valide seulement si, en l'absence de formation, les deux groupes auraient évolué au même rythme (tendances parallèles), ce qui est testé au (c).",
 )
-st.caption("La double différence standard (sans pondération) estime l'**ATT** : elle compare l'évolution des traités à celle, contrefactuelle, qu'ils auraient eue — approximée par l'évolution des témoins.")
+st.caption("La double différence standard (sans pondération) estime l'**ATT** : elle compare l'évolution des traités à celle, contrefactuelle, qu'ils auraient eue, approximée par l'évolution des témoins.")
 
 st.divider()
 section_header("(c) Hypothèse de tendances parallèles et test placebo")
@@ -88,9 +88,9 @@ La motivation est non mesurée, mais si on la suppose **stable dans le temps** p
 personne (un trait de caractère, pas un état ponctuel), alors elle entre de façon identique dans
 le revenu 2023 et dans le revenu 2025 de cette personne. En soustrayant le revenu 2023 au revenu
 2025 (la « différence » dans le temps), cette composante **constante** s'annule pour chaque
-individu, puis la **deuxième différence** (formés − non-formés) élimine tout écart de niveau
+individu, puis la **deuxième différence** (formés moins non-formés) élimine tout écart de niveau
 restant. Ne reste que ce qui a changé *entre les deux groupes* au moment précis où l'un d'eux a
-suivi la formation — à condition que rien d'autre n'ait changé différemment entre les deux
+suivi la formation, à condition que rien d'autre n'ait changé différemment entre les deux
 groupes à cette même période (tendances parallèles).
 """
 )

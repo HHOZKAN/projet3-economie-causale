@@ -1,6 +1,6 @@
 """Fonctions graphiques partagées (Plotly), palette validée CVD-safe.
 
-Palette catégorielle (2 séries, Delta-E CVD 9.1 — cf. skill dataviz) :
+Palette catégorielle (2 séries, Delta-E CVD 9.1, cf. skill dataviz) :
   - Formés      -> bleu  #2a78d6
   - Non-formés  -> orange #eb6834
 """

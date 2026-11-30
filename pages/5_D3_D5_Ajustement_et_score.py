@@ -4,7 +4,7 @@ from analysis import part_d, charts
 from compute import get_data, get_propensity_score, get_propensity_model
 from ui import reading_note, result_block, section_header
 
-st.set_page_config(page_title="D3-D5 · Ajustement & score", page_icon="⚖️", layout="wide")
+st.set_page_config(page_title="D3-D5 · Ajustement & score", layout="wide")
 df = get_data()
 
 st.title("Partie D · Inférence causale")
@@ -27,7 +27,7 @@ with col2:
 
 result_block(
     resultat=f"Écart naïf = {naive['gap']:.0f} €/mois ; durée de chômage standardisée à {bal.loc[bal['Variable']=='duree_chomage_mois','Différence standardisée'].values[0]:.2f}, revenus 2022/2023 à ~{bal.loc[bal['Variable']=='revenu_2023','Différence standardisée'].values[0]:.2f}.",
-    en_clair="Les groupes sont déséquilibrés avant même la formation : les formés étaient déjà un peu plus souvent au chômage depuis longtemps et avaient un revenu passé légèrement différent — l'écart naïf mélange effet causal et différences préexistantes.",
+    en_clair="Les groupes sont déséquilibrés avant même la formation : les formés étaient déjà un peu plus souvent au chômage depuis longtemps et avaient un revenu passé légèrement différent. L'écart naïf mélange donc effet causal et différences préexistantes.",
     population="Tous les demandeurs d'emploi, comparés formés vs non-formés.",
     limite="Le déséquilibre observé ne dit rien du déséquilibre sur la motivation, non mesurée.",
 )
@@ -36,7 +36,7 @@ st.divider()
 section_header("D4. Ajustement par régression linéaire et logistique")
 
 adj_lin = part_d.adjusted_linear_models(df)
-st.subheader("(a) Régression linéaire — revenu_2025")
+st.subheader("(a) Régression linéaire sur le revenu_2025")
 st.markdown(
     f"""
 | Modèle | Coefficient `formation` | Erreur standard |
@@ -53,7 +53,7 @@ result_block(
 )
 
 adj_logit = part_d.adjusted_logit_models(df)
-st.subheader("(b) Régression logistique — emploi_2025")
+st.subheader("(b) Régression logistique sur l'emploi_2025")
 st.markdown(
     f"""
 | Modèle | Odds ratio `formation` | Effet marginal moyen (AME) |
@@ -91,5 +91,5 @@ result_block(
     resultat=f"OR(+6 mois de chômage) = {or_chomage:.2f} sur la probabilité de formation ; {cs['n_hors_support']} personnes hors support commun ; déséquilibres observés résorbés après pondération.",
     en_clair="Le score de propension résume bien la probabilité de s'inscrire à la formation compte tenu des caractéristiques observées, et la repondération élimine les déséquilibres observés entre groupes.",
     population="Tous les demandeurs d'emploi, dans ou hors support commun.",
-    limite="Le score de propension n'est construit qu'à partir des variables observées : il ne peut, par construction, équilibrer une variable qui n'y figure pas — la motivation reste un déséquilibre potentiel non corrigé.",
+    limite="Le score de propension n'est construit qu'à partir des variables observées : il ne peut, par construction, équilibrer une variable qui n'y figure pas. La motivation reste donc un déséquilibre potentiel non corrigé.",
 )

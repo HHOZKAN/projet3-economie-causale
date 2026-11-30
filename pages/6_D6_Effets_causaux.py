@@ -4,7 +4,7 @@ from analysis import charts
 from compute import get_data, get_propensity_score, get_gcomputation, get_effects_table, get_bootstrap_se
 from ui import reading_note, result_block, section_header
 
-st.set_page_config(page_title="D6 · Effets causaux", page_icon="🎯", layout="wide")
+st.set_page_config(page_title="D6 · Effets causaux", layout="wide")
 df = get_data()
 
 st.title("Partie D · Inférence causale")
@@ -63,11 +63,11 @@ result_block(
     resultat=f"ATT ≈ {att_hajek:.0f} €/mois, ATU ≈ {atu_hajek:.0f} €/mois, ATE ≈ {ate_hajek:.0f} €/mois (estimations Hájek).",
     en_clair=(
         f"Pour les personnes qui ont suivi la formation, elle leur rapporte environ {att_hajek:.0f} €/mois de plus. "
-        f"Si on avait obligé les non-participants à la suivre, ils en auraient tiré environ {atu_hajek:.0f} €/mois — "
+        f"Si on avait obligé les non-participants à la suivre, ils en auraient tiré environ {atu_hajek:.0f} €/mois : "
         "un effet différent, car ce ne sont pas les mêmes profils."
     ),
     population="ATT : les 912 formés. ATU : les 1 588 non-formés. ATE : les 2 500 personnes.",
-    limite="Toutes ces estimations supposent l'absence de confusion non mesurée (pas de motivation résiduelle) — hypothèse qui sera recroisée avec la double différence (D7).",
+    limite="Toutes ces estimations supposent l'absence de confusion non mesurée (pas de motivation résiduelle), une hypothèse qui sera recroisée avec la double différence (D7).",
 )
 
 st.markdown(
@@ -98,7 +98,6 @@ incertitude supplémentaire liée à l'échantillonnage (et suppose que l'échan
 st.info(
     "**Pour la décision de doubler les places, c'est l'ATU qui compte** : les nouvelles places "
     "seront occupées par des profils proches des *actuels non-participants*, pas par une copie des "
-    "participants historiques. L'ATT mesure la réussite du programme passé ; l'ATU mesure la "
-    "rentabilité de son extension.",
-    icon="🎯",
+    "participants historiques. L'ATT mesure la réussite du programme passé, l'ATU mesure la "
+    "rentabilité de son extension."
 )

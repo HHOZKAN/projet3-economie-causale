@@ -5,7 +5,7 @@ from analysis import part_d
 from compute import get_data, get_propensity_score, get_effects_table, get_bootstrap_se, get_did_regression
 from ui import result_block, section_header
 
-st.set_page_config(page_title="D9 · Synthèse", page_icon="📝", layout="wide")
+st.set_page_config(page_title="D9 · Synthèse", layout="wide")
 df = get_data()
 
 st.title("Partie D · Inférence causale")
@@ -69,22 +69,23 @@ section_header("Recommandation au conseil régional")
 
 st.markdown(
     f"""
-> **Recommandation.** La formation « Compétences numériques » a un effet positif et robuste sur le
-> revenu de ses participants : environ **{att_hajek:.0f} €/mois** (ATT), confirmé par la double
-> différence ({did_res['did']:.0f} €/mois) sous une hypothèse d'identification distincte, et un effet
-> également positif sur l'emploi. Avant de **doubler les places**, il faut toutefois regarder
-> l'**ATU** (≈ {atu_hajek:.0f} €/mois) plutôt que l'ATT : les nouvelles places seront occupées par des
-> profils différents des participants historiques. Nous recommandons d'**ouvrir les places
-> supplémentaires en priorité aux profils où l'effet et la rentabilité sont les plus élevés**
-> (diplôme faible, chômage long, zone urbaine — cf. page Hétérogénéité), plutôt qu'un doublement
-> uniforme. Cette recommandation reste conditionnée à trois limites : (1) un seul recul d'un an
-> après la formation ne dit rien de la **persistance** de l'effet ; (2) l'identification par score
-> de propension suppose l'**absence de confusion non mesurée** (motivation), hypothèse que seule la
-> double différence permet de contourner, sous réserve de tendances parallèles ; (3) la double
-> différence elle-même **n'identifie que l'ATT**, pas l'ATU — l'effet sur les nouveaux publics visés
-> par le doublement reste, in fine, estimé par extrapolation (score de propension) plutôt
-> qu'observé directement, ce qui doit inciter à une **montée en charge progressive et évaluée**
-> plutôt qu'un doublement immédiat et complet.
+> La formation « Compétences numériques » a bien un effet positif sur le revenu de ses participants,
+> de l'ordre de **{att_hajek:.0f} €/mois** (ATT), et cette estimation est confirmée par la double différence
+> ({did_res['did']:.0f} €/mois) obtenue avec une hypothèse d'identification complètement différente. Elle a
+> aussi un effet positif sur l'emploi. Cela dit, pour décider de doubler les places, ce n'est pas ce
+> chiffre qu'il faut regarder mais l'**ATU** (environ {atu_hajek:.0f} €/mois) : les nouvelles places ne
+> seront pas occupées par des personnes au profil identique à celui des participants historiques.
+>
+> Notre recommandation est donc de ne pas doubler les places de façon uniforme, mais d'ouvrir les
+> places supplémentaires en priorité aux profils où l'effet et la rentabilité sont les plus élevés :
+> diplôme faible, chômage long, zone urbaine (voir la page Hétérogénéité). Trois limites doivent
+> rester en tête. On n'observe le revenu qu'un an après la formation, ce qui ne dit rien de la
+> persistance de l'effet dans la durée. L'identification par score de propension suppose l'absence
+> de confusion non mesurée, et seule la double différence permet de contourner cette hypothèse, à
+> condition que les tendances restent parallèles. Enfin la double différence n'identifie que
+> l'ATT, pas l'ATU : l'effet sur les nouveaux publics visés par le doublement reste in fine estimé
+> par extrapolation plutôt qu'observé directement. C'est une raison suffisante pour préférer une
+> montée en charge progressive et évaluée à un doublement immédiat et complet.
 """
 )
 

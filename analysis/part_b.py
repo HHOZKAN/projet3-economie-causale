@@ -1,4 +1,4 @@
-"""Partie B — Statistique décisionnelle (test t, test du khi-deux)."""
+"""Partie B : statistique décisionnelle (test t, test du khi-deux)."""
 from __future__ import annotations
 
 import numpy as np

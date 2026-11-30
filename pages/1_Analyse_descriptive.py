@@ -5,7 +5,7 @@ from analysis.data import data_quality_report
 from compute import get_data
 from ui import reading_note, result_block, section_header
 
-st.set_page_config(page_title="A · Analyse descriptive", page_icon="📋", layout="wide")
+st.set_page_config(page_title="A · Analyse descriptive", layout="wide")
 df = get_data()
 
 st.title("Partie A · Analyse descriptive")
@@ -82,7 +82,7 @@ result_block(
         f"Participation : {part_rate['by_zone'].get('Urbaine',0)*100:.0f} % en zone urbaine vs "
         f"{part_rate['by_zone'].get('Rurale',0)*100:.0f} % en zone rurale."
     ),
-    en_clair="Le revenu croît avec le diplôme, et on s'inscrit nettement plus à la formation en ville — cohérent avec le fait que les sessions s'y tenaient.",
+    en_clair="Le revenu croît avec le diplôme, et on s'inscrit nettement plus à la formation en ville. C'est cohérent avec le fait que les sessions s'y tenaient.",
     population="Tous les demandeurs d'emploi, ventilés par diplôme et par zone.",
     limite="Ces écarts entre diplôme/zone sont descriptifs : ils ne mesurent pas l'effet causal de la formation, qui fait l'objet de la partie D.",
 )

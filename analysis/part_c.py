@@ -1,4 +1,4 @@
-"""Partie C — Régression simple (OLS et logit univariés)."""
+"""Partie C : régression simple (OLS et logit univariés)."""
 from __future__ import annotations
 
 import numpy as np

@@ -4,7 +4,7 @@ from analysis import part_b
 from compute import get_data
 from ui import reading_note, result_block, section_header
 
-st.set_page_config(page_title="B · Statistique décisionnelle", page_icon="🧪", layout="wide")
+st.set_page_config(page_title="B · Statistique décisionnelle", layout="wide")
 df = get_data()
 
 st.title("Partie B · Statistique décisionnelle")
@@ -17,7 +17,7 @@ chi2 = part_b.chi2_test_emploi(df)
 
 col1, col2 = st.columns(2)
 with col1:
-    st.subheader("Test t de Welch — revenu 2025")
+    st.subheader("Test t de Welch sur le revenu 2025")
     st.markdown(
         f"""
 - Revenu moyen formés (n={t['n1']}) : **{t['mean1']:.0f} €**
@@ -30,7 +30,7 @@ with col1:
     st.success("Différence significative au seuil de 5 %." if t["significatif_5pct"] else "Différence non significative au seuil de 5 %.")
 
 with col2:
-    st.subheader("Test du khi-deux — emploi 2025")
+    st.subheader("Test du khi-deux sur l'emploi 2025")
     st.dataframe(chi2["table"], use_container_width=True)
     st.markdown(
         f"""
