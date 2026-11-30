@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "source .venv/bin/activate && streamlit run app.py --server.port 8787 --server.address 0.0.0.0"],
+      "port": 8787
+    }
+  ]
+}
