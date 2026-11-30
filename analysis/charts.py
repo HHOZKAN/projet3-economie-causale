@@ -45,7 +45,7 @@ def box_revenue_by_year(long_df: pd.DataFrame, title: str) -> go.Figure:
 
 def evolution_mean_income(df: pd.DataFrame) -> go.Figure:
     rows = []
-    for year, col in [("2022", "revenu_2022"), ("2023", "revenu_2023"), ("2025", "revenu_2025")]:
+    for year, col in [(2022, "revenu_2022"), (2023, "revenu_2023"), (2025, "revenu_2025")]:
         for grp, label in [(1, "Formés"), (0, "Non-formés")]:
             rows.append({"Année": year, "Groupe": label, "Revenu moyen": df.loc[df["formation"] == grp, col].mean()})
     d = pd.DataFrame(rows)
@@ -53,10 +53,12 @@ def evolution_mean_income(df: pd.DataFrame) -> go.Figure:
         d, x="Année", y="Revenu moyen", color="Groupe", color_discrete_map=GROUP_COLORS, markers=True,
         title="Évolution du revenu mensuel moyen, par groupe",
     )
+    # Axe temporel numérique (pas catégoriel) : 2023-2025 doit occuper deux fois la largeur de 2022-2023.
+    fig.update_xaxes(tickmode="array", tickvals=[2022, 2023, 2025], range=[2021.7, 2025.3])
     fig.update_layout(**LAYOUT_DEFAULTS, yaxis_title="Revenu mensuel moyen (€)", xaxis_title="Année")
-    fig.add_annotation(x=1, y=1, xref="x", yref="paper", text="Formation (2024)", showarrow=False,
+    fig.add_annotation(x=2024, y=1, xref="x", yref="paper", text="Formation (2024)", showarrow=False,
                         yshift=10, font=dict(color=GRAY, size=11))
-    fig.add_shape(type="line", x0=1, x1=1, y0=0, y1=1, xref="x", yref="paper", line=dict(color=GRAY, dash="dot"))
+    fig.add_shape(type="line", x0=2024, x1=2024, y0=0, y1=1, xref="x", yref="paper", line=dict(color=GRAY, dash="dot"))
     return fig
 
 
