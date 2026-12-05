@@ -1,7 +1,7 @@
 # La formation « Compétences numériques » augmente-t-elle les revenus ?
 
 Ozkan Hasan · DM2
-Voici le rapport : **Document complet (PDF) : [Évaluation de la formation Compétences numériques](Evaluation_formation_competences_numeriques.pdf)**
+Voici le rapport : **[Rapport projet économie (PDF)](Rapport_projet_économie.pdf)**
 Vous trouverez les calculs pour chaque partie dans le dossier calculs. 
 
 Il faut au préalable avant de pouvoir lancer les fichiers de calculs faire les étapes suivantes : 
