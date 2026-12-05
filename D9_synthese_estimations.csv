@@ -1,0 +1,21 @@
+﻿Effet;Méthode;Valeur;Erreur standard;IC 95 %;Hypothèse clé
+Écart brut;Comparaison naïve;248,1 €;13,9;"[221 ; 275]";Groupes comparables au départ (faux ici)
+Effet ajusté;Régression sans revenu 2023;357,3 €;11,5;"[335 ; 380]";Pas de facteur caché
+Effet ajusté;Régression avec revenu 2023;200,0 €;6,7;"[187 ; 213]";Pas de facteur caché
+Effet marginal moyen;Logit emploi sans revenu 2023;26,4 points;1,8;"[23 ; 30]";Pas de facteur caché
+Effet marginal moyen;Logit emploi avec revenu 2023;17,1 points;2,0;"[13 ; 21]";Pas de facteur caché
+ATE;Standardisation;350,9 €;12,6;"[326 ; 376]";Pas de facteur caché
+ATT;Standardisation;364,3 €;12,5;"[340 ; 389]";Pas de facteur caché
+ATU;Standardisation;343,2 €;13,5;"[317 ; 370]";Pas de facteur caché
+ATO;Standardisation;356,6 €;12,1;"[333 ; 380]";Pas de facteur caché
+ATM;Standardisation;358,4 €;12,0;"[335 ; 382]";Pas de facteur caché
+ATE;Pondération de Hájek;179,4 €;9,8;"[160 ; 199]";Pas de facteur caché
+ATT;Pondération de Hájek;205,0 €;10,7;"[184 ; 226]";Pas de facteur caché
+ATU;Pondération de Hájek;164,3 €;14,6;"[136 ; 193]";Pas de facteur caché
+ATO;Pondération de Hájek;190,2 €;6,7;"[177 ; 203]";Pas de facteur caché
+ATM;Pondération de Hájek;192,4 €;7,3;"[178 ; 207]";Pas de facteur caché
+ATE;Appariement sur ê;166,1 €;16,8;"[133 ; 199]";Pas de facteur caché
+ATT;Appariement sur ê;179,9 €;23,3;"[134 ; 226]";Pas de facteur caché
+ATU;Appariement sur ê;158,2 €;22,8;"[114 ; 203]";Pas de facteur caché
+ATT (retenu);Double différence 2023-2025;187,2 €;6,2;"[175 ; 199]";Tendances parallèles
+ATT;Double différence avec caractéristiques;187,2 €;6,2;"[175 ; 199]";Tendances parallèles

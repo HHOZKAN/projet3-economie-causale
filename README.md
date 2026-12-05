@@ -1,41 +1,11 @@
 # La formation « Compétences numériques » augmente-t-elle les revenus ?
 
 Ozkan Hasan · DM2
+Voici le rapport : **Document complet (PDF) : [Évaluation de la formation Compétences numériques](Evaluation_formation_competences_numeriques.pdf)**
+Vous trouverez les calculs pour chaque partie dans le dossier calculs. 
 
-## Explication du projet
+Il faut au préalable avant de pouvoir lancer les fichiers de calculs faire les étapes suivantes : 
 
-On étudie 2 500 personnes inscrites au chômage fin 2023. Certaines ont suivi en 2024 la formation
-« Compétences numériques ». La question : **cette formation augmente-t-elle les revenus ?**
-
-Comparer simplement les formés aux autres donne 248 €/mois d'écart, mais les deux groupes n'étaient pas
-identiques au départ. Après correction par plusieurs méthodes, l'estimation retenue (double différence) est de
-**187 €/mois** pour les personnes formées.
-
-**Document complet (PDF) : [Évaluation de la formation Compétences numériques](Evaluation_formation_competences_numeriques.pdf)**
-
-La suite de cette page reprend le contenu de ce document, avec les figures produites par les fichiers de calculs.
-
-## Fichiers de calculs par partie
-
-| Partie | Ce qui est calculé | Fichier |
-|---|---|---|
-| [A](#a-analyse-descriptive) | Qualité des données, évolution des revenus, diplôme et zone | [A_analyse_descriptive.py](calculs/A_analyse_descriptive.py) |
-| [B](#b-statistique-décisionnelle) | Test t sur le revenu, test du khi-deux sur l'emploi | [B_statistique_decisionnelle.py](calculs/B_statistique_decisionnelle.py) |
-| [C](#c-régression-simple) | Régression linéaire et régression logistique simples | [C_regression_simple.py](calculs/C_regression_simple.py) |
-| [D1 et D2](#d1-et-d2-cadre-causal-et-graphe-causal) | Graphe causal | [D1_D2_graphe_causal.py](calculs/D1_D2_graphe_causal.py) |
-| [D3](#d3-comparaison-naïve-et-équilibre) | Comparaison naïve et équilibre des groupes | [D3_comparaison_naive.py](calculs/D3_comparaison_naive.py) |
-| [D4](#d4-ajustement-par-régression) | Effet ajusté par régression | [D4_regressions.py](calculs/D4_regressions.py) |
-| [D5](#d5-score-de-propension) | Score de propension | [D5_score_propension.py](calculs/D5_score_propension.py) |
-| [D6](#d6-la-famille-des-effets-moyens) | ATE, ATT, ATU, ATO, ATM (trois méthodes) | [D6_effets_moyens.py](calculs/D6_effets_moyens.py) |
-| [D7](#d7-double-différence-et-test-placebo) | Double différence et test placebo | [D7_double_difference.py](calculs/D7_double_difference.py) |
-| [D8](#d8-hétérogénéité-cate-gate-et-rentabilité) | Effet selon le profil et le diplôme, rentabilité | [D8_heterogeneite.py](calculs/D8_heterogeneite.py) |
-| [D9](#d9-synthèse-et-recommandation) | Tableau final de toutes les estimations | [D9_synthese.py](calculs/D9_synthese.py) |
-
-Autres fichiers : [commun.py](calculs/commun.py) (code partagé), [lancer_tout.py](calculs/lancer_tout.py)
-(lance toutes les parties), [le fichier de données](data/projet3_economie_formation.csv) et le dossier
-`figures/` (graphiques produits).
-
-## Lancer les calculs
 
 Les bibliothèques nécessaires sont listées et expliquées dans [requirements.txt](requirements.txt).
 Dans PowerShell, depuis ce dossier :
@@ -59,6 +29,33 @@ Pour une seule partie, par exemple la partie B :
 ```
 
 ---
+
+
+
+
+S'il y a un problème vous avez également le contenu de PDF sur le README. 
+
+Et vous retrouvez la synthèse à la fin du README : [aller à la synthèse](#d9-synthèse-et-recommandation) · [tableau de synthèse en CSV](D9_synthese_estimations.csv)
+
+
+
+
+
+
+## Explication du projet
+
+On étudie 2 500 personnes inscrites au chômage fin 2023. Certaines ont suivi en 2024 la formation
+« Compétences numériques ». La question : **cette formation augmente-t-elle les revenus ?**
+
+Comparer simplement les formés aux autres donne 248 €/mois d'écart, mais les deux groupes n'étaient pas
+identiques au départ. Après correction par plusieurs méthodes, l'estimation retenue (double différence) est de
+**187 €/mois** pour les personnes formées.
+
+
+
+La suite de cette page reprend le contenu de ce document, avec les figures produites par les fichiers de calculs.
+
+
 
 ## A. Analyse descriptive
 

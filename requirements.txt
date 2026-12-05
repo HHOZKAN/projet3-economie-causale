@@ -1,25 +1,16 @@
 # Bibliothèques nécessaires aux fichiers de calculs (Python 3.11 ou plus récent).
 # Installation :  pip install -r requirements.txt
 
-# Lire le fichier CSV et manipuler les tableaux (toutes les parties)
 pandas>=2.2
 
-# Calculs numériques : moyennes pondérées, tirages du bootstrap
 numpy>=1.26
 
-# Tests statistiques : test t et test du khi-deux (partie B)
 scipy>=1.11
 
-# Régressions linéaires et logistiques, double différence (parties C et D)
 statsmodels>=0.14.2
 
-# Recherche du plus proche voisin pour l'appariement (partie D6)
 scikit-learn>=1.4
 
-# Dessin des figures
 matplotlib>=3.8
 
-# Dessin du graphe causal (partie D1-D2).
-# Il faut en plus installer le logiciel Graphviz (https://graphviz.org/download/)
-# et cocher "Add to PATH". Sans lui, la figure déjà présente dans figures/ est conservée.
 graphviz>=0.20
